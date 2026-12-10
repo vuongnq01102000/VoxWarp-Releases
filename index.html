@@ -185,8 +185,12 @@
   .stat[data-accent="green"] { --accent: var(--green); }
   .stat-label { display: flex; align-items: center; gap: 8px; font: 800 11px/1 var(--mono); letter-spacing: .16em; color: #7D8896; }
   .stat-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-  .stat-value { margin: 14px 0 10px; font: 700 clamp(34px, 4.6vw, 52px)/1 var(--mono); letter-spacing: -.02em; color: var(--accent); text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); font-variant-numeric: tabular-nums; }
-  .stat-unit { font-size: .42em; color: #4A5563; text-shadow: none; margin-left: 4px; }
+  .stat-value { margin: 14px 0 10px; font: 800 clamp(36px, 4.8vw, 56px)/1 var(--sans); letter-spacing: -.03em; color: var(--accent); text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); font-variant-numeric: tabular-nums; }
+  .stat-unit { font-size: .42em; font-weight: 700; color: #4A5563; text-shadow: none; margin-left: 4px; }
+  .stat-empty { display: inline-block; margin: 14px 0 10px; min-height: clamp(36px, 4.8vw, 56px); padding-top: 8px; font: 700 18px/1.3 var(--sans); color: #C9D1DB; text-decoration: none; }
+  .stat-empty[hidden] { display: none; }
+  .stat-empty:hover { color: var(--green); }
+  .stat-empty span[aria-hidden] { color: var(--green); }
   .stat-sub { font-size: 13px; color: #8792A0; min-height: 1.4em; }
   .stat-sub b { color: #C9D1DB; font-weight: 600; }
 
@@ -447,7 +451,8 @@
         </div>
         <div class="stat" data-accent="green">
           <div class="stat-label"><i></i><span lang="en">RATING</span><span lang="vi">ĐÁNH GIÁ</span></div>
-          <div class="stat-value"><span id="stat-rating">—</span><span class="stat-unit">/5</span></div>
+          <div class="stat-value" id="stat-rating-value" hidden><span id="stat-rating">—</span><span class="stat-unit">/5</span></div>
+          <a class="stat-empty" id="stat-rating-empty" href="https://github.com/vuongnq01102000/VoxWarp-Releases/issues/new?template=review.yml" target="_blank" rel="noopener"><span lang="en">No reviews yet.<br>Be the first <span aria-hidden="true">→</span></span><span lang="vi">Chưa có đánh giá.<br>Hãy là người đầu tiên <span aria-hidden="true">→</span></span></a>
           <div class="stat-sub"><span class="stars" id="stat-stars" style="--pct:0%"></span> <span id="stat-rating-sub"></span></div>
         </div>
       </div>
@@ -840,6 +845,7 @@
     if (stats.downloads === null) return;
     document.getElementById("stat-downloads-sub").innerHTML =
       "macOS <b>" + fmt(stats.mac) + "</b> · Windows <b>" + fmt(stats.win) + "</b>";
+    document.getElementById("stat-downloads").title = t("Installer downloads of every version, counted by GitHub", "Lượt tải bộ cài của mọi phiên bản, do GitHub đếm");
   };
   api("repos/" + REPO + "/releases?per_page=100").then(releases => {
     const release = releases.find(r => !r.draft && !r.prerelease);
@@ -882,10 +888,11 @@
     const list = document.getElementById("review-list");
     const reviews = stats.reviews;
     const n = reviews.length;
-    document.getElementById("avg-value").textContent = n ? stats.rating.toFixed(1) : "—";
+    document.getElementById("avg-value").textContent = n ? stats.rating.toFixed(1) : "";
     document.getElementById("avg-stars").style.setProperty("--pct", n ? stats.rating / 5 * 100 + "%" : "0%");
     document.getElementById("avg-count").textContent = failed ? "" : n === 1 ? t("1 review", "1 đánh giá") : t(fmt(n) + " reviews", fmt(n) + " đánh giá");
-    document.getElementById("stat-rating-sub").textContent = n ? t("from " + fmt(n) + (n === 1 ? " review" : " reviews"), "từ " + fmt(n) + " đánh giá") : t("No reviews yet", "Chưa có đánh giá");
+    document.getElementById("stat-rating-sub").textContent = n ? t("from " + fmt(n) + (n === 1 ? " review" : " reviews"), "từ " + fmt(n) + " đánh giá") : "";
+    document.getElementById("stat-stars").style.display = n ? "" : "none";
     document.querySelectorAll("#histogram .hrow").forEach(row => {
       const c = reviews.filter(r => r.rating === +row.dataset.star).length;
       row.querySelector("b").textContent = c;
@@ -937,6 +944,8 @@
       })).filter(r => r.rating >= 1 && r.rating <= 5 && r.text);
       const n = stats.reviews.length;
       stats.rating = n ? stats.reviews.reduce((sum, r) => sum + r.rating, 0) / n : null;
+      document.getElementById("stat-rating-value").hidden = !n;
+      document.getElementById("stat-rating-empty").hidden = !!n;
       if (n) countUp(document.getElementById("stat-rating"), stats.rating, 1);
       document.getElementById("stat-stars").style.setProperty("--pct", n ? stats.rating / 5 * 100 + "%" : "0%");
       reviewsState = "ok";
@@ -956,9 +965,11 @@
       if (window.goatcounter && window.goatcounter.count)
         window.goatcounter.count({ path: "download" + link.dataset.asset.replace(/\.[a-z]+$/i, "").toLowerCase().replace(/_/g, "-"), event: true });
     }));
-    fetch(base + "/counter/TOTAL.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+    // This page's own counter: TOTAL is aggregated with a delay, the page counter is live.
+    const page = location.pathname.replace(/index\.html$/, "");
+    fetch(base + "/counter/" + encodeURIComponent(page) + ".json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
       const visits = parseInt(String(j.count).replace(/\D/g, ""), 10);
-      if (!isFinite(visits)) return;
+      if (!isFinite(visits) || visits <= 0) return;
       document.getElementById("stat-visits-cell").hidden = false;
       countUp(document.getElementById("stat-visits"), visits);
     }).catch(() => {});
