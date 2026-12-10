@@ -1,0 +1,43 @@
+name: ⭐ Review VoxWarp / Đánh giá VoxWarp
+description: Rate VoxWarp and share how you use it. Reviews appear on the website. / Chấm điểm VoxWarp; đánh giá sẽ hiện trên trang web.
+title: "Review: "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying VoxWarp! Your review is public and is shown on https://vuongnq01102000.github.io/VoxWarp-Releases/.
+        Cảm ơn bạn đã dùng VoxWarp! Đánh giá của bạn là công khai và sẽ hiện trên trang web.
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating / Điểm
+      options:
+        - "5 ★★★★★ Excellent / Tuyệt vời"
+        - "4 ★★★★☆ Good / Tốt"
+        - "3 ★★★☆☆ OK / Tạm được"
+        - "2 ★★☆☆☆ Poor / Chưa tốt"
+        - "1 ★☆☆☆☆ Bad / Tệ"
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Review / Nhận xét
+      description: What did you make with it? What do you like, what is missing? / Bạn dùng VoxWarp để làm gì? Thích gì, còn thiếu gì?
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System / Hệ điều hành
+      options:
+        - macOS
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: daw
+    attributes:
+      label: DAW
+      placeholder: Logic Pro, FL Studio, Ableton Live…

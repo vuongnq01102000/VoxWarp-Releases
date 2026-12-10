@@ -162,6 +162,69 @@
   .code .copy.done { color: var(--green); border-color: var(--green); }
   .uninstall { margin: 22px 0 0; font-size: 14px; color: #4B5563; }
 
+
+  /* ---- community: meters + reviews ---- */
+  .proof { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid #222A35; color: #C4CCD6; font-size: 13.5px; text-decoration: none; }
+  .proof:hover { border-color: #3B4655; }
+  .proof b { color: #fff; }
+  .stars { --pct: 0%; position: relative; display: inline-block; line-height: 1; letter-spacing: 2px; color: #4A5563; font-size: 14px; white-space: nowrap; vertical-align: -1px; }
+  .stars::before { content: "★★★★★"; }
+  .stars::after { content: "★★★★★"; position: absolute; left: 0; top: 0; width: var(--pct); overflow: hidden; color: var(--amber); }
+  .stars.big { font-size: 22px; letter-spacing: 3px; }
+
+  .meters { position: relative; border-radius: 18px; padding: 14px; background: linear-gradient(#E9EDF2, #CFD6E0); box-shadow: 0 18px 40px rgba(17, 24, 39, .22), inset 0 1px 0 #fff; margin-bottom: 26px; }
+  .meters::before, .meters::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #9AA4B1); top: 4px; }
+  .meters::before { left: 4px; } .meters::after { right: 4px; }
+  .meter-screen { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--oled); border-radius: 11px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .85), 0 1px 0 #fff;
+                  background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px); background-size: 100% 4px; }
+  .stat { padding: 24px 26px 22px; position: relative; }
+  .stat + .stat { border-left: 1px solid var(--grid); }
+  .stat[hidden] { display: none; }
+  .stat[data-accent="cyan"]  { --accent: var(--cyan); }
+  .stat[data-accent="amber"] { --accent: var(--amber); }
+  .stat[data-accent="green"] { --accent: var(--green); }
+  .stat-label { display: flex; align-items: center; gap: 8px; font: 800 11px/1 var(--mono); letter-spacing: .16em; color: #7D8896; }
+  .stat-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .stat-value { margin: 14px 0 10px; font: 700 clamp(34px, 4.6vw, 52px)/1 var(--mono); letter-spacing: -.02em; color: var(--accent); text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); font-variant-numeric: tabular-nums; }
+  .stat-unit { font-size: .42em; color: #4A5563; text-shadow: none; margin-left: 4px; }
+  .stat-sub { font-size: 13px; color: #8792A0; min-height: 1.4em; }
+  .stat-sub b { color: #C9D1DB; font-weight: 600; }
+
+  .reviews { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .review-summary { padding: 24px; border-radius: var(--radius); background: linear-gradient(#F4F6F9, #E3E8EE); border: 1px solid #C3CBD6; box-shadow: 0 2px 0 #B4BDC9, inset 0 1px 0 #fff; }
+  .avg { display: flex; align-items: center; gap: 14px; }
+  .avg > span:first-child { font: 800 48px/1 var(--sans); letter-spacing: -.03em; }
+  .avg-count { margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
+  .histogram { display: grid; gap: 7px; margin-bottom: 20px; }
+  .hrow { display: grid; grid-template-columns: 34px 1fr 26px; gap: 10px; align-items: center; font: 700 12px/1 var(--mono); color: #4B5563; }
+  .hrow b { text-align: right; font-weight: 700; }
+  .track { height: 8px; border-radius: 4px; background: var(--tray); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #FFC24D, var(--amber)); transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+  .review-cta { width: 100%; justify-content: center; }
+  .all-reviews { display: block; text-align: center; margin-top: 12px; font-size: 14px; font-weight: 600; color: #0E7490; text-decoration: none; }
+  .all-reviews:hover { text-decoration: underline; }
+  .fine { margin: 14px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+  .review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .review { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--radius); background: var(--tray); color: #D5DCE5; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .7); text-decoration: none; transition: transform .15s ease; }
+  .review:hover { transform: translateY(-2px); }
+  .review .stars { align-self: flex-start; }
+  .review-text { margin: 0; font-size: 14.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .review-who { display: flex; align-items: center; gap: 10px; margin-top: auto; font-size: 13px; }
+  .review-who img { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--tray-line); }
+  .review-who b { color: #fff; font-weight: 650; }
+  .review-who small { display: block; color: #7D8896; font-size: 12px; }
+  .review-empty { grid-column: 1 / -1; display: grid; place-items: center; text-align: center; gap: 10px; padding: 48px 24px; border-radius: var(--radius); border: 2px dashed #AEB8C5; color: #4B5563; }
+  .review-empty p { margin: 0; }
+  .review-empty .btn { margin-top: 6px; }
+
+  @media (max-width: 900px) {
+    .meter-screen { grid-auto-flow: row; }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--grid); }
+    .reviews { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) { .review-list { grid-template-columns: minmax(0, 1fr); } }
+
   /* ---- download ---- */
   .dl { background: var(--oled); color: #E6EBF1; }
   .dl .sub { color: #98A3B1; }
@@ -229,6 +292,7 @@
       <a href="#how"><span lang="en">How it works</span><span lang="vi">Cách dùng</span></a>
       <a href="#engines"><span lang="en">Engines</span><span lang="vi">Hiệu ứng</span></a>
       <a href="#features"><span lang="en">Features</span><span lang="vi">Tính năng</span></a>
+      <a href="#community"><span lang="en">Reviews</span><span lang="vi">Đánh giá</span></a>
       <a href="#download"><span lang="en">Download</span><span lang="vi">Tải về</span></a>
       <a href="#install"><span lang="en">Install</span><span lang="vi">Cài đặt</span></a>
     </div>
@@ -258,6 +322,10 @@
         </a>
         <a class="btn btn-ghost" href="#how"><span lang="en">See how it works</span><span lang="vi">Xem cách dùng</span></a>
       </div>
+      <a class="proof" id="proof" href="#community" hidden>
+        <span class="stars" id="proof-stars" style="--pct:0%"></span>
+        <span id="proof-text"></span>
+      </a>
       <p class="meta">
         <span lang="en"><b class="version-label">v1.0.0</b> · Apple Silicon + Intel · Windows 10 / 11 x64 · English | Tiếng Việt</span>
         <span lang="vi"><b class="version-label">v1.0.0</b> · Apple Silicon + Intel · Windows 10 / 11 x64 · Tiếng Việt | English</span>
@@ -355,6 +423,61 @@
       <span><em>01</em>Default</span><span><em>02</em>UK Rap</span><span><em>03</em>Trap</span><span><em>04</em>Pop Ballad</span>
       <span><em>05</em>Dark R&amp;B</span><span><em>06</em>Radio Glitch</span><span><em>07</em>Rhythmic Gate</span><span><em>08</em>Octave Riser</span>
       <span><em>09</em>Chopped &amp; Screwed</span><span><em>10</em>Reverse Vocal</span><span><em>11</em>Hyperpop</span><span><em>12</em>Subtle Transition</span>
+    </div>
+  </div>
+</section>
+
+<section class="deck" id="community">
+  <div class="wrap">
+    <div class="kicker"><span lang="en">Community</span><span lang="vi">Cộng đồng</span></div>
+    <h2><span lang="en">Made for producers. Rated by them.</span><span lang="vi">Làm cho producer. Được producer chấm điểm.</span></h2>
+    <p class="sub"><span lang="en">Live numbers straight from GitHub, and reviews from people who use VoxWarp in their sessions.</span><span lang="vi">Số liệu trực tiếp từ GitHub, và đánh giá từ những người dùng VoxWarp trong project của họ.</span></p>
+
+    <div class="meters">
+      <div class="meter-screen">
+        <div class="stat" data-accent="cyan">
+          <div class="stat-label"><i></i><span lang="en">DOWNLOADS</span><span lang="vi">LƯỢT TẢI</span></div>
+          <div class="stat-value" id="stat-downloads">—</div>
+          <div class="stat-sub" id="stat-downloads-sub"><span lang="en">All versions</span><span lang="vi">Mọi phiên bản</span></div>
+        </div>
+        <div class="stat" data-accent="amber" id="stat-visits-cell" hidden>
+          <div class="stat-label"><i></i><span lang="en">VISITS</span><span lang="vi">LƯỢT TRUY CẬP</span></div>
+          <div class="stat-value" id="stat-visits">—</div>
+          <div class="stat-sub"><span lang="en">Since launch</span><span lang="vi">Từ ngày ra mắt</span></div>
+        </div>
+        <div class="stat" data-accent="green">
+          <div class="stat-label"><i></i><span lang="en">RATING</span><span lang="vi">ĐÁNH GIÁ</span></div>
+          <div class="stat-value"><span id="stat-rating">—</span><span class="stat-unit">/5</span></div>
+          <div class="stat-sub"><span class="stars" id="stat-stars" style="--pct:0%"></span> <span id="stat-rating-sub"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews">
+      <aside class="review-summary">
+        <div class="avg"><span id="avg-value">—</span><span class="stars big" id="avg-stars" style="--pct:0%"></span></div>
+        <p class="avg-count" id="avg-count"></p>
+        <div class="histogram" id="histogram">
+          <div class="hrow" data-star="5"><span>5 ★</span><div class="track"><div class="fill"></div></div><b>0</b></div>
+          <div class="hrow" data-star="4"><span>4 ★</span><div class="track"><div class="fill"></div></div><b>0</b></div>
+          <div class="hrow" data-star="3"><span>3 ★</span><div class="track"><div class="fill"></div></div><b>0</b></div>
+          <div class="hrow" data-star="2"><span>2 ★</span><div class="track"><div class="fill"></div></div><b>0</b></div>
+          <div class="hrow" data-star="1"><span>1 ★</span><div class="track"><div class="fill"></div></div><b>0</b></div>
+        </div>
+        <a class="btn btn-primary review-cta" href="https://github.com/vuongnq01102000/VoxWarp-Releases/issues/new?template=review.yml" target="_blank" rel="noopener">
+          <span aria-hidden="true">★</span><span lang="en">Write a review</span><span lang="vi">Viết đánh giá</span>
+        </a>
+        <a class="all-reviews" href="https://github.com/vuongnq01102000/VoxWarp-Releases/issues?q=is%3Aissue+label%3Areview+is%3Aopen" target="_blank" rel="noopener">
+          <span lang="en">All reviews on GitHub →</span><span lang="vi">Xem tất cả đánh giá trên GitHub →</span>
+        </a>
+        <p class="fine"><span lang="en">Reviews use a free GitHub account. They are public.</span><span lang="vi">Cần một tài khoản GitHub miễn phí. Đánh giá là công khai.</span></p>
+      </aside>
+      <div class="review-list" id="review-list" aria-live="polite">
+        <div class="review-empty">
+          <div class="stars big" style="--pct:0%"></div>
+          <p><span lang="en">Loading reviews…</span><span lang="vi">Đang tải đánh giá…</span></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -620,12 +743,18 @@
     <span>© VoxWarp · <span class="version-label">v1.0.0</span></span>
     <a href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases"><span lang="en">All releases</span><span lang="vi">Tất cả phiên bản</span></a>
     <a href="https://github.com/vuongnq01102000/VoxWarp-Releases"><span lang="en">GitHub</span><span lang="vi">GitHub</span></a>
+    <span id="privacy-note" hidden><span lang="en">Visit counts: GoatCounter, no cookies.</span><span lang="vi">Đếm lượt truy cập: GoatCounter, không dùng cookie.</span></span>
     <a href="#top" style="margin-left:auto"><span lang="en">Back to top ↑</span><span lang="vi">Lên đầu trang ↑</span></a>
   </div>
 </footer>
 
 <script>
 (() => {
+  // ---- settings ----
+  const REPO = "vuongnq01102000/VoxWarp-Releases";
+  // GoatCounter site code for visit counts (https://<code>.goatcounter.com). Empty = no visit tracking, VISITS hidden.
+  const GOATCOUNTER = "";
+
   // ---- language: ?lang=vi, then the saved choice, then the browser language ----
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
@@ -638,6 +767,7 @@
     root.lang = lang;
     document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
     try { localStorage.setItem("voxwarp-lang", lang); } catch (e) {}
+    document.dispatchEvent(new Event("langchange"));
   };
   setLang(initial);
   document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
@@ -678,11 +808,42 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
   }));
 
-  // ---- the latest release: direct file links, sizes and the version ----
+  // ---- helpers ----
+  const t = (en, vi) => root.dataset.lang === "vi" ? vi : en;
+  const fmt = (n) => new Intl.NumberFormat(root.dataset.lang === "vi" ? "vi-VN" : "en-US").format(n);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const countUp = (node, value, decimals = 0) => {
+    const show = (v) => node.textContent = decimals ? v.toFixed(decimals) : fmt(Math.round(v));
+    if (reduceMotion || value === 0) return show(value);
+    const start = performance.now(), dur = 1100;
+    const tick = (now) => { const k = Math.min(1, (now - start) / dur); show(value * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const api = (path) => fetch("https://api.github.com/" + path, { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status));
+
+  const stats = { downloads: null, mac: 0, win: 0, rating: null, reviews: [] };
+  const renderProof = () => {
+    const parts = [];
+    if (stats.rating !== null) parts.push("<b>" + stats.rating.toFixed(1) + "</b> (" + fmt(stats.reviews.length) + ")");
+    if (stats.downloads) parts.push("<b>" + fmt(stats.downloads) + "</b> " + t("downloads", "lượt tải"));
+    const proof = document.getElementById("proof");
+    proof.hidden = parts.length === 0;
+    document.getElementById("proof-stars").style.display = stats.rating === null ? "none" : "";
+    document.getElementById("proof-stars").style.setProperty("--pct", (stats.rating || 0) / 5 * 100 + "%");
+    document.getElementById("proof-text").innerHTML = parts.join(" · ");
+  };
+
+  // ---- releases: direct file links, sizes, the version and the download count ----
   const mb = (bytes) => (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + " MB";
-  fetch("https://api.github.com/repos/vuongnq01102000/VoxWarp-Releases/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(release => {
+  const renderDownloadsSub = () => {
+    if (stats.downloads === null) return;
+    document.getElementById("stat-downloads-sub").innerHTML =
+      "macOS <b>" + fmt(stats.mac) + "</b> · Windows <b>" + fmt(stats.win) + "</b>";
+  };
+  api("repos/" + REPO + "/releases?per_page=100").then(releases => {
+    const release = releases.find(r => !r.draft && !r.prerelease);
+    if (release) {
       const version = (release.tag_name || "").trim();
       if (version) document.querySelectorAll(".version-label").forEach(el => el.textContent = version);
       document.querySelectorAll("[data-asset]").forEach(link => {
@@ -699,8 +860,116 @@
         const main = document.querySelector("#card-" + os + " .file.main");
         if (main && main.href.includes("/download/")) document.getElementById("hero-download").href = main.href;
       }
+    }
+    // Installers of every published version (manuals are not counted).
+    for (const r of releases) for (const a of r.assets || []) {
+      if (/\.pkg$/i.test(a.name)) stats.mac += a.download_count;
+      else if (/\.(exe|zip)$/i.test(a.name)) stats.win += a.download_count;
+    }
+    stats.downloads = stats.mac + stats.win;
+    countUp(document.getElementById("stat-downloads"), stats.downloads);
+    renderDownloadsSub();
+    renderProof();
+  }).catch(() => { /* links stay on the latest-release URLs; counters show — */ });
+
+  // ---- reviews: open issues labelled "review", written with the review form ----
+  const field = (body, heading) => {
+    const m = (body || "").match(new RegExp("###\\s*" + heading + "[^\\n]*\\n+([\\s\\S]*?)(?=\\n###\\s|$)"));
+    const v = m ? m[1].trim() : "";
+    return v === "_No response_" ? "" : v;
+  };
+  const renderReviews = (failed) => {
+    const list = document.getElementById("review-list");
+    const reviews = stats.reviews;
+    const n = reviews.length;
+    document.getElementById("avg-value").textContent = n ? stats.rating.toFixed(1) : "—";
+    document.getElementById("avg-stars").style.setProperty("--pct", n ? stats.rating / 5 * 100 + "%" : "0%");
+    document.getElementById("avg-count").textContent = failed ? "" : n === 1 ? t("1 review", "1 đánh giá") : t(fmt(n) + " reviews", fmt(n) + " đánh giá");
+    document.getElementById("stat-rating-sub").textContent = n ? t("from " + fmt(n) + (n === 1 ? " review" : " reviews"), "từ " + fmt(n) + " đánh giá") : t("No reviews yet", "Chưa có đánh giá");
+    document.querySelectorAll("#histogram .hrow").forEach(row => {
+      const c = reviews.filter(r => r.rating === +row.dataset.star).length;
+      row.querySelector("b").textContent = c;
+      row.querySelector(".fill").style.width = n ? (c / n * 100) + "%" : "0%";
+    });
+
+    list.textContent = "";
+    if (!n) {
+      const empty = document.createElement("div");
+      empty.className = "review-empty";
+      empty.innerHTML = '<div class="stars big" style="--pct:0%"></div>';
+      const p = document.createElement("p");
+      p.textContent = failed ? t("Reviews could not be loaded right now.", "Hiện chưa tải được đánh giá.")
+                             : t("No reviews yet. Tried VoxWarp? Be the first to rate it.", "Chưa có đánh giá nào. Bạn đã dùng VoxWarp? Hãy là người đầu tiên chấm điểm.");
+      const a = document.querySelector(".review-cta").cloneNode(true);
+      empty.append(p, a);
+      list.append(empty);
+      return;
+    }
+    const locale = root.dataset.lang === "vi" ? "vi-VN" : "en-GB";
+    for (const r of reviews.slice(0, 6)) {
+      const card = document.createElement("a");
+      card.className = "review"; card.href = r.url; card.target = "_blank"; card.rel = "noopener";
+      const stars = document.createElement("span");
+      stars.className = "stars"; stars.style.setProperty("--pct", r.rating * 20 + "%");
+      const text = document.createElement("p");
+      text.className = "review-text"; text.textContent = r.text;
+      const who = document.createElement("div"); who.className = "review-who";
+      const img = document.createElement("img"); img.src = r.avatar + "&s=56"; img.alt = ""; img.loading = "lazy"; img.width = 28; img.height = 28;
+      const name = document.createElement("div");
+      const b = document.createElement("b"); b.textContent = "@" + r.login;
+      const small = document.createElement("small");
+      small.textContent = [r.system, r.daw, new Date(r.date).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })].filter(Boolean).join(" · ");
+      name.append(b, small); who.append(img, name);
+      card.append(stars, text, who);
+      list.append(card);
+    }
+  };
+  let reviewsState = "loading";   // loading | ok | failed
+  api("search/issues?q=" + encodeURIComponent("repo:" + REPO + " is:issue is:open label:review") + "&sort=created&order=desc&per_page=100")
+    .then(res => {
+      stats.reviews = (res.items || []).map(it => ({
+        rating: parseInt(field(it.body, "Rating"), 10),
+        text: field(it.body, "Review").slice(0, 600),
+        system: field(it.body, "System"),
+        daw: field(it.body, "DAW").slice(0, 40),
+        login: it.user.login, avatar: it.user.avatar_url + (it.user.avatar_url.includes("?") ? "" : "?v=4"),
+        url: it.html_url, date: it.created_at,
+      })).filter(r => r.rating >= 1 && r.rating <= 5 && r.text);
+      const n = stats.reviews.length;
+      stats.rating = n ? stats.reviews.reduce((sum, r) => sum + r.rating, 0) / n : null;
+      if (n) countUp(document.getElementById("stat-rating"), stats.rating, 1);
+      document.getElementById("stat-stars").style.setProperty("--pct", n ? stats.rating / 5 * 100 + "%" : "0%");
+      reviewsState = "ok";
+      renderReviews(false);
+      renderProof();
     })
-    .catch(() => { /* links stay on the release page */ });
+    .catch(() => { reviewsState = "failed"; renderReviews(true); });
+
+  // ---- visits (GoatCounter: no cookies, no personal data) ----
+  if (GOATCOUNTER) {
+    const base = "https://" + GOATCOUNTER + ".goatcounter.com";
+    const gc = document.createElement("script");
+    gc.async = true; gc.src = "https://gc.zgo.at/count.js"; gc.dataset.goatcounter = base + "/count";
+    document.head.append(gc);
+    // Download clicks are counted as events (download-macos, download-windows, ...).
+    document.querySelectorAll("[data-asset]").forEach(link => link.addEventListener("click", () => {
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: "download" + link.dataset.asset.replace(/\.[a-z]+$/i, "").toLowerCase().replace(/_/g, "-"), event: true });
+    }));
+    fetch(base + "/counter/TOTAL.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+      const visits = parseInt(String(j.count).replace(/\D/g, ""), 10);
+      if (!isFinite(visits)) return;
+      document.getElementById("stat-visits-cell").hidden = false;
+      countUp(document.getElementById("stat-visits"), visits);
+    }).catch(() => {});
+    document.getElementById("privacy-note").hidden = false;
+  }
+
+  document.addEventListener("langchange", () => {
+    renderDownloadsSub();
+    renderProof();
+    if (reviewsState !== "loading") renderReviews(reviewsState === "failed");
+  });
 
   // ---- hero: swell -> lead-in chops -> phrase on the downbeat ----
   const svg = document.getElementById("viz");

@@ -44,6 +44,9 @@ Audition the result inside the plugin, then **drag it into your DAW as a 24-bit 
 | 📘 | [User manual (English, PDF)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_EN.pdf) | Included in both installers |
 | 📗 | [Hướng dẫn sử dụng (Tiếng Việt, PDF)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_VI.pdf) | Có sẵn trong cả hai bộ cài |
 
+> ⭐ **Tried VoxWarp?** [Write a review](https://github.com/vuongnq01102000/VoxWarp-Releases/issues/new?template=review.yml): it appears on the [website](https://vuongnq01102000.github.io/VoxWarp-Releases/#community).
+> Đã dùng VoxWarp? [Viết đánh giá](https://github.com/vuongnq01102000/VoxWarp-Releases/issues/new?template=review.yml) để hiện trên trang web.
+
 ## Features
 
 <table>
