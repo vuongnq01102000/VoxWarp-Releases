@@ -117,6 +117,51 @@
   .presets span { font: 700 12px/1 var(--mono); letter-spacing: .06em; padding: 9px 12px; border-radius: 8px; background: var(--tray); color: var(--tray-text); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5); }
   .presets span em { font-style: normal; color: #5C6775; margin-right: 6px; }
 
+
+  /* ---- install ---- */
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--tray); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5); margin-bottom: 26px; }
+  .tabs button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 9px; font: 700 14px/1 var(--sans); color: var(--tray-text); }
+  .tabs button svg { width: 16px; height: 16px; }
+  .tabs button[aria-selected="true"] { background: linear-gradient(#1DEBFF, #00C4DB); color: #04121A; box-shadow: 0 0 14px rgba(0, 229, 255, .35); }
+  .tabs button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .install-steps { list-style: none; counter-reset: is; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .install-steps li { counter-increment: is; position: relative; padding: 18px 18px 18px 58px; border-radius: 12px; background: linear-gradient(#F4F6F9, #E3E8EE); border: 1px solid #C3CBD6; box-shadow: 0 2px 0 #B4BDC9, inset 0 1px 0 #fff; font-size: 14.5px; color: #374151; }
+  .install-steps li::before { content: counter(is); position: absolute; left: 16px; top: 16px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tray); color: var(--cyan); font: 800 13px/1 var(--mono); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5); }
+  .install-steps b { color: var(--ink); }
+  .install-steps a, .fix a, .uninstall a, .note a { color: #0E7490; font-weight: 600; }
+  .note a { color: var(--amber); }
+  code { font: 600 .88em/1.4 var(--mono); background: rgba(17, 24, 39, .08); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .dl code, .note code { background: rgba(255, 255, 255, .08); }
+  .fix { margin-top: 12px; border-radius: 14px; background: var(--tray); color: #D5DCE5; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .7); overflow: hidden; }
+  .fix summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px 20px; font-weight: 700; font-size: 15px; color: #fff; }
+  .fix summary::-webkit-details-marker { display: none; }
+  .fix summary::after { content: "+"; margin-left: auto; font: 700 20px/1 var(--mono); color: var(--amber); }
+  .fix[open] summary::after { content: "−"; }
+  .fix summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .fix .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(255, 176, 32, .22); flex: none; }
+  .fix-body { padding: 0 20px 20px; font-size: 14.5px; }
+  .fix-body > p { margin: 0 0 14px; color: #AEB8C6; }
+  .fix-body ul, .fix-body ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 7px; }
+  .fix-body b { color: #fff; }
+  .fix code { background: rgba(255, 255, 255, .08); color: #E6EBF1; }
+  .fix a { color: var(--cyan); }
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .way { position: relative; padding: 18px; border-radius: 12px; background: #1A2029; border: 1px solid var(--tray-line); }
+  .way.warn { border-color: rgba(248, 113, 113, .45); }
+  .way-tag { position: absolute; top: 14px; right: 14px; font: 800 11px/1 var(--mono); color: var(--oled); background: var(--amber); border-radius: 5px; padding: 4px 6px; }
+  .way.warn .way-tag { background: #F87171; }
+  .way h4 { margin: 0 34px 4px 0; font-size: 15px; color: #fff; }
+  .way .hint { margin: 0 0 10px; color: #7D8896; font-size: 13px; }
+  .way p { margin: 0 0 10px; }
+  .way ol { padding-left: 18px; }
+  .code { position: relative; margin: 4px 0 12px; border-radius: 10px; background: var(--oled); border: 1px solid #2A323D; }
+  .code pre { margin: 0; padding: 12px 70px 12px 14px; font: 500 12.5px/1.55 var(--mono); color: #B8F3FF; white-space: pre-wrap; word-break: break-all; }
+  .code .copy { all: unset; cursor: pointer; position: absolute; top: 8px; right: 8px; font: 700 11px/1 var(--mono); letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #232B36; color: #C9D1DB; border: 1px solid #364150; }
+  .code .copy:hover { color: #fff; border-color: var(--cyan); }
+  .code .copy:focus-visible { outline: 2px solid var(--cyan); }
+  .code .copy.done { color: var(--green); border-color: var(--green); }
+  .uninstall { margin: 22px 0 0; font-size: 14px; color: #4B5563; }
+
   /* ---- download ---- */
   .dl { background: var(--oled); color: #E6EBF1; }
   .dl .sub { color: #98A3B1; }
@@ -153,14 +198,15 @@
   footer a { color: #9AA5B3; text-decoration: none; } footer a:hover { color: #fff; }
 
   @media (max-width: 900px) {
-    .hero .wrap, .engines, .cards { grid-template-columns: minmax(0, 1fr); }
+    .hero .wrap, .engines, .cards, .ways { grid-template-columns: minmax(0, 1fr); }
+    .install-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     h1 { overflow-wrap: anywhere; }
     .steps { grid-template-columns: 1fr 1fr; }
     .grid3 { grid-template-columns: 1fr; }
     nav .links { display: none; }
     .pill { margin-left: auto; }
   }
-  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } section { padding: 64px 0; } .hero { padding: 56px 0; } }
+  @media (max-width: 520px) { .steps, .install-steps { grid-template-columns: 1fr; } section { padding: 64px 0; } .hero { padding: 56px 0; } }
 </style>
 </head>
 <body>
@@ -184,6 +230,7 @@
       <a href="#engines"><span lang="en">Engines</span><span lang="vi">Hiệu ứng</span></a>
       <a href="#features"><span lang="en">Features</span><span lang="vi">Tính năng</span></a>
       <a href="#download"><span lang="en">Download</span><span lang="vi">Tải về</span></a>
+      <a href="#install"><span lang="en">Install</span><span lang="vi">Cài đặt</span></a>
     </div>
     <div class="pill" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -360,13 +407,197 @@
     </div>
 
     <div class="note">
-      <span lang="en"><b>First launch:</b> the installers are not yet signed by Apple or Microsoft, so your system will ask once. On macOS, right-click the <code>.pkg</code> and choose <b>Open</b> (or System Settings → Privacy &amp; Security → Open Anyway). On Windows, click <b>More info → Run anyway</b>. For the zip, run <code>Install_VoxWarp.bat</code> as administrator.</span>
-      <span lang="vi"><b>Lần cài đầu tiên:</b> bộ cài chưa được Apple hoặc Microsoft ký số, nên hệ thống sẽ hỏi một lần. Trên macOS, chuột phải vào file <code>.pkg</code> và chọn <b>Open</b> (hoặc System Settings → Privacy &amp; Security → Open Anyway). Trên Windows, bấm <b>More info → Run anyway</b>. Với bản zip, chạy <code>Install_VoxWarp.bat</code> bằng quyền administrator.</span>
+      <span lang="en"><b>First launch:</b> the installers are not yet signed by Apple or Microsoft, so your system will ask once. On macOS, right-click the <code>.pkg</code> and choose <b>Open</b> (or System Settings → Privacy &amp; Security → Open Anyway). On Windows, click <b>More info → Run anyway</b>. For the zip, run <code>Install_VoxWarp.bat</code> as administrator. Blocked anyway? <a href="#install">See the install guide ↓</a></span>
+      <span lang="vi"><b>Lần cài đầu tiên:</b> bộ cài chưa được Apple hoặc Microsoft ký số, nên hệ thống sẽ hỏi một lần. Trên macOS, chuột phải vào file <code>.pkg</code> và chọn <b>Open</b> (hoặc System Settings → Privacy &amp; Security → Open Anyway). Trên Windows, bấm <b>More info → Run anyway</b>. Với bản zip, chạy <code>Install_VoxWarp.bat</code> bằng quyền administrator. Vẫn bị chặn? <a href="#install">Xem hướng dẫn cài đặt ↓</a></span>
     </div>
 
     <div class="hosts" aria-label="Tested hosts">
       <span>Logic Pro</span><span>GarageBand</span><span>FL Studio</span><span>Ableton Live</span><span>Reaper</span><span>Studio One</span><span>Cubase</span><span>Bitwig</span>
     </div>
+  </div>
+</section>
+
+<section class="deck" id="install">
+  <div class="wrap">
+    <div class="kicker"><span lang="en">Installation</span><span lang="vi">Cài đặt</span></div>
+    <h2><span lang="en">Install in two minutes, even if your system complains.</span><span lang="vi">Cài trong hai phút, kể cả khi máy báo chặn.</span></h2>
+    <p class="sub">
+      <span lang="en">VoxWarp is not yet signed by Apple or Microsoft, so the first launch shows a warning. It means "no paid developer signature", not "virus found". Download only from this page, then follow the steps for your system.</span>
+      <span lang="vi">VoxWarp chưa được Apple hay Microsoft ký số, nên lần mở đầu tiên sẽ có cảnh báo. Cảnh báo nghĩa là "chưa có chữ ký nhà phát triển trả phí", không phải "phát hiện virus". Chỉ tải từ trang này, rồi làm theo các bước cho máy của bạn.</span>
+    </p>
+
+    <div class="tabs" role="tablist" aria-label="Operating system">
+      <button type="button" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true"><svg><use href="#i-apple"/></svg>macOS</button>
+      <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false"><svg><use href="#i-win"/></svg>Windows</button>
+    </div>
+
+    <!-- ================= macOS ================= -->
+    <div class="os-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+      <ol class="install-steps">
+        <li><b><span lang="en">Download</span><span lang="vi">Tải về</span></b>
+          <span lang="en">the <a href="#download">macOS installer</a> (<code>.pkg</code>).</span><span lang="vi"><a href="#download">bộ cài macOS</a> (<code>.pkg</code>).</span></li>
+        <li><b><span lang="en">Open it</span><span lang="vi">Mở file</span></b>
+          <span lang="en">by double-clicking it in your <b>Downloads</b> folder.</span><span lang="vi">bằng cách bấm đúp trong thư mục <b>Downloads</b>.</span></li>
+        <li><b><span lang="en">Install:</span><span lang="vi">Cài đặt:</span></b>
+          <span lang="en"><b>Continue → Install</b>, then enter your Mac password.</span><span lang="vi">bấm <b>Continue → Install</b>, rồi nhập mật khẩu máy Mac.</span></li>
+        <li><b><span lang="en">Reopen your DAW.</span><span lang="vi">Mở lại DAW.</span></b>
+          <span lang="en">VoxWarp is under <b>Audio Units → VoxWarp Audio</b> and in the VST3 list.</span><span lang="vi">VoxWarp nằm trong <b>Audio Units → VoxWarp Audio</b> và trong danh sách VST3.</span></li>
+      </ol>
+
+      <details class="fix" open>
+        <summary><span class="dot"></span>
+          <span lang="en">macOS says "Apple could not verify… is free of malware" or "unidentified developer"</span>
+          <span lang="vi">macOS báo "Apple could not verify… is free of malware" hoặc "unidentified developer"</span></summary>
+        <div class="fix-body">
+          <p><span lang="en">Click <b>Done</b> (not <i>Move to Trash</i>), then use <b>one</b> of these:</span><span lang="vi">Bấm <b>Done</b> (đừng bấm <i>Move to Trash</i>), rồi chọn <b>một</b> trong các cách:</span></p>
+          <div class="ways">
+            <div class="way"><span class="way-tag">A</span>
+              <h4><span lang="en">System Settings</span><span lang="vi">System Settings</span></h4>
+              <p class="hint"><span lang="en">Every macOS; the only click-through on macOS 15 Sequoia and later.</span><span lang="vi">Mọi phiên bản; là cách bấm duy nhất trên macOS 15 Sequoia trở lên.</span></p>
+              <ol>
+                <li><span lang="en"><b>Apple menu → System Settings → Privacy &amp; Security</b>.</span><span lang="vi"><b>Menu Apple → System Settings → Privacy &amp; Security</b>.</span></li>
+                <li><span lang="en">Scroll to <b>Security</b>: "VoxWarp_macOS_Installer.pkg was blocked…".</span><span lang="vi">Kéo xuống <b>Security</b>: "VoxWarp_macOS_Installer.pkg was blocked…".</span></li>
+                <li><span lang="en">Click <b>Open Anyway</b>, enter your password, then <b>Open Anyway</b> again.</span><span lang="vi">Bấm <b>Open Anyway</b>, nhập mật khẩu, rồi bấm <b>Open Anyway</b> lần nữa.</span></li>
+              </ol>
+              <p class="hint"><span lang="en">The button shows for about an hour after you tried to open the file. Missing? Double-click the .pkg again first.</span><span lang="vi">Nút chỉ hiện khoảng một giờ sau khi bạn thử mở file. Không thấy? Bấm đúp file .pkg lại một lần trước.</span></p>
+            </div>
+            <div class="way"><span class="way-tag">B</span>
+              <h4><span lang="en">Right-click → Open</span><span lang="vi">Chuột phải → Open</span></h4>
+              <p class="hint"><span lang="en">macOS 14 Sonoma and earlier.</span><span lang="vi">macOS 14 Sonoma trở về trước.</span></p>
+              <ol>
+                <li><span lang="en">Hold <kbd>Control</kbd> and click the .pkg (or right-click it).</span><span lang="vi">Giữ <kbd>Control</kbd> và bấm vào file .pkg (hoặc chuột phải).</span></li>
+                <li><span lang="en">Choose <b>Open</b>, then <b>Open</b> again.</span><span lang="vi">Chọn <b>Open</b>, rồi <b>Open</b> lần nữa.</span></li>
+              </ol>
+            </div>
+            <div class="way"><span class="way-tag">C</span>
+              <h4><span lang="en">Terminal</span><span lang="vi">Terminal</span></h4>
+              <p class="hint"><span lang="en">Always works. Applications → Utilities → Terminal, paste, press Return, type your password (nothing is shown).</span><span lang="vi">Luôn dùng được. Applications → Utilities → Terminal, dán lệnh, nhấn Return, gõ mật khẩu (sẽ không hiện ký tự).</span></p>
+              <div class="code"><pre>sudo installer -pkg ~/Downloads/VoxWarp_macOS_Installer.pkg -target /</pre><button type="button" class="copy">Copy</button></div>
+              <p class="hint"><span lang="en">Different file name? Type <code>sudo installer -pkg </code>, drag the file into Terminal, then add <code> -target /</code>.</span><span lang="vi">Tên file khác? Gõ <code>sudo installer -pkg </code>, kéo file vào Terminal, rồi gõ thêm <code> -target /</code>.</span></p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary><span class="dot"></span>
+          <span lang="en">The DAW says "VoxWarp is damaged" or "Not Opened"</span>
+          <span lang="vi">DAW báo "VoxWarp is damaged" hoặc "Not Opened"</span></summary>
+        <div class="fix-body">
+          <p><span lang="en">Remove the download flag from the plug-ins in Terminal, then restart the DAW:</span><span lang="vi">Gỡ cờ "tải từ Internet" khỏi plugin trong Terminal, rồi mở lại DAW:</span></p>
+          <div class="code"><pre>sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/Components/VoxWarp.component /Library/Audio/Plug-Ins/VST3/VoxWarp.vst3</pre><button type="button" class="copy">Copy</button></div>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary><span class="dot"></span>
+          <span lang="en">VoxWarp does not show up in the DAW</span>
+          <span lang="vi">DAW không thấy VoxWarp</span></summary>
+        <div class="fix-body">
+          <ul>
+            <li><span lang="en"><b>Logic Pro / GarageBand:</b> quit, run the command below, reopen. Still missing: <b>Settings → Plug-in Manager</b> → VoxWarp → <b>Reset &amp; Rescan Selection</b>, tick <b>Use</b>.</span><span lang="vi"><b>Logic Pro / GarageBand:</b> tắt app, chạy lệnh bên dưới, mở lại. Vẫn chưa thấy: <b>Settings → Plug-in Manager</b> → VoxWarp → <b>Reset &amp; Rescan Selection</b>, tích <b>Use</b>.</span></li>
+          </ul>
+          <div class="code"><pre>killall -9 AudioComponentRegistrar</pre><button type="button" class="copy">Copy</button></div>
+          <ul>
+            <li><span lang="en"><b>Ableton Live:</b> Settings → Plug-Ins → <b>Use Audio Units v2</b> / <b>Use VST3 Plug-In System Folders</b> → <b>Rescan</b>.</span><span lang="vi"><b>Ableton Live:</b> Settings → Plug-Ins → bật <b>Use Audio Units v2</b> / <b>Use VST3 Plug-In System Folders</b> → <b>Rescan</b>.</span></li>
+            <li><span lang="en"><b>FL Studio:</b> Options → Manage plugins → <b>Find installed plugins</b>.</span><span lang="vi"><b>FL Studio:</b> Options → Manage plugins → <b>Find installed plugins</b>.</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- ================= Windows ================= -->
+    <div class="os-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+      <ol class="install-steps">
+        <li><b><span lang="en">Download</span><span lang="vi">Tải về</span></b>
+          <span lang="en">the <a href="#download">Windows installer</a> (<code>.exe</code>).</span><span lang="vi"><a href="#download">bộ cài Windows</a> (<code>.exe</code>).</span></li>
+        <li><b><span lang="en">Run it.</span><span lang="vi">Chạy file.</span></b>
+          <span lang="en">SmartScreen: <b>More info → Run anyway</b>, then <b>Yes</b>.</span><span lang="vi">SmartScreen: <b>More info → Run anyway</b>, rồi bấm <b>Yes</b>.</span></li>
+        <li><b><span lang="en">Install:</span><span lang="vi">Cài đặt:</span></b>
+          <span lang="en"><b>Next → Install → Finish</b>.</span><span lang="vi">bấm <b>Next → Install → Finish</b>.</span></li>
+        <li><b><span lang="en">Rescan in your DAW.</span><span lang="vi">Quét lại trong DAW.</span></b>
+          <span lang="en">VoxWarp is in <code>C:\Program Files\Common Files\VST3\</code>.</span><span lang="vi">VoxWarp nằm ở <code>C:\Program Files\Common Files\VST3\</code>.</span></li>
+      </ol>
+
+      <details class="fix" open>
+        <summary><span class="dot"></span>
+          <span lang="en">The browser blocks the download</span>
+          <span lang="vi">Trình duyệt chặn tải về</span></summary>
+        <div class="fix-body">
+          <ul>
+            <li><span lang="en"><b>Edge</b> ("isn't commonly downloaded"): hover the file in Downloads → <b>⋯</b> → <b>Keep</b> → <b>Show more</b> → <b>Keep anyway</b>.</span><span lang="vi"><b>Edge</b> ("isn't commonly downloaded"): rê chuột vào file trong Downloads → <b>⋯</b> → <b>Keep</b> → <b>Show more</b> → <b>Keep anyway</b>.</span></li>
+            <li><span lang="en"><b>Chrome</b> ("Suspicious download"): click <b>Keep</b> / <b>Download suspicious file</b>, or open <code>chrome://downloads</code> → <b>Keep</b>.</span><span lang="vi"><b>Chrome</b> ("Suspicious download"): bấm <b>Keep</b> / <b>Download suspicious file</b>, hoặc mở <code>chrome://downloads</code> → <b>Keep</b>.</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fix" open>
+        <summary><span class="dot"></span>
+          <span lang="en">Windows blocks the installer</span>
+          <span lang="vi">Windows chặn bộ cài</span></summary>
+        <div class="fix-body">
+          <div class="ways">
+            <div class="way"><span class="way-tag">1</span>
+              <h4>"Windows protected your PC"</h4>
+              <p class="hint">SmartScreen</p>
+              <ol>
+                <li><span lang="en">Click <b>More info</b>.</span><span lang="vi">Bấm <b>More info</b>.</span></li>
+                <li><span lang="en">Click <b>Run anyway</b>.</span><span lang="vi">Bấm <b>Run anyway</b>.</span></li>
+              </ol>
+            </div>
+            <div class="way"><span class="way-tag">2</span>
+              <h4><span lang="en">Defender removed the file</span><span lang="vi">Defender xoá mất file</span></h4>
+              <p class="hint"><span lang="en">New unsigned files are sometimes flagged by mistake.</span><span lang="vi">File mới chưa ký số đôi khi bị nhận nhầm.</span></p>
+              <ol>
+                <li><span lang="en"><b>Windows Security → Virus &amp; threat protection → Protection history</b>.</span><span lang="vi"><b>Windows Security → Virus &amp; threat protection → Protection history</b>.</span></li>
+                <li><span lang="en">Select the VoxWarp item → <b>Actions → Restore</b> (or <b>Allow on device</b>).</span><span lang="vi">Chọn mục VoxWarp → <b>Actions → Restore</b> (hoặc <b>Allow on device</b>).</span></li>
+              </ol>
+              <p class="hint"><span lang="en">Only for files downloaded from this page.</span><span lang="vi">Chỉ làm với file tải từ trang này.</span></p>
+            </div>
+            <div class="way warn"><span class="way-tag">3</span>
+              <h4><span lang="en">"Part of this app has been blocked"</span><span lang="vi">"Part of this app has been blocked"</span></h4>
+              <p class="hint">Smart App Control · Windows 11</p>
+              <p><span lang="en">It has no per-app exception: unsigned plug-ins cannot run while it is on. The only option is <b>Windows Security → App &amp; browser control → Smart App Control settings → Off</b>.</span><span lang="vi">Nó không cho phép ngoại lệ riêng từng ứng dụng: plugin chưa ký số không chạy được khi nó đang bật. Cách duy nhất là <b>Windows Security → App &amp; browser control → Smart App Control settings → Off</b>.</span></p>
+              <p class="hint"><span lang="en">Decide carefully: on many Windows versions it cannot be turned back on without reinstalling Windows.</span><span lang="vi">Cân nhắc kỹ: trên nhiều phiên bản Windows, tắt rồi thì không bật lại được nếu không cài lại Windows.</span></p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary><span class="dot"></span>
+          <span lang="en">No installer: use the zip</span>
+          <span lang="vi">Không dùng bộ cài: dùng bản zip</span></summary>
+        <div class="fix-body">
+          <ol>
+            <li><span lang="en">Download the <a href="#download">Windows zip</a>.</span><span lang="vi">Tải <a href="#download">bản zip cho Windows</a>.</span></li>
+            <li><span lang="en">Right-click the zip → <b>Properties</b> → tick <b>Unblock</b> → <b>OK</b>, so Windows does not block the files inside.</span><span lang="vi">Chuột phải vào file zip → <b>Properties</b> → tích <b>Unblock</b> → <b>OK</b>, để Windows không chặn các file bên trong.</span></li>
+            <li><span lang="en">Right-click → <b>Extract All…</b></span><span lang="vi">Chuột phải → <b>Extract All…</b></span></li>
+            <li><span lang="en">Right-click <code>Install_VoxWarp.bat</code> → <b>Run as administrator</b>. Or copy the <code>VoxWarp.vst3</code> folder to <code>C:\Program Files\Common Files\VST3\</code> yourself.</span><span lang="vi">Chuột phải vào <code>Install_VoxWarp.bat</code> → <b>Run as administrator</b>. Hoặc tự chép thư mục <code>VoxWarp.vst3</code> vào <code>C:\Program Files\Common Files\VST3\</code>.</span></li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary><span class="dot"></span>
+          <span lang="en">VoxWarp does not show up in the DAW</span>
+          <span lang="vi">DAW không thấy VoxWarp</span></summary>
+        <div class="fix-body">
+          <ul>
+            <li><span lang="en"><b>FL Studio:</b> Options → Manage plugins → check the VST3 folder is listed → <b>Find installed plugins</b>.</span><span lang="vi"><b>FL Studio:</b> Options → Manage plugins → kiểm tra có thư mục VST3 → <b>Find installed plugins</b>.</span></li>
+            <li><span lang="en"><b>Ableton Live:</b> Settings → Plug-Ins → <b>Use VST3 Plug-In System Folders</b> → <b>Rescan</b>.</span><span lang="vi"><b>Ableton Live:</b> Settings → Plug-Ins → bật <b>Use VST3 Plug-In System Folders</b> → <b>Rescan</b>.</span></li>
+            <li><span lang="en"><b>Reaper:</b> Preferences → Plug-ins → VST → <b>Re-scan</b>. <b>Studio One / Cubase / Bitwig:</b> rescan in the plug-in manager.</span><span lang="vi"><b>Reaper:</b> Preferences → Plug-ins → VST → <b>Re-scan</b>. <b>Studio One / Cubase / Bitwig:</b> quét lại trong trình quản lý plugin.</span></li>
+            <li><span lang="en">VoxWarp is 64-bit only. Still blocked after a scan? Run in PowerShell (as administrator), then rescan:</span><span lang="vi">VoxWarp chỉ có bản 64-bit. Quét rồi vẫn bị chặn? Chạy trong PowerShell (quyền administrator), rồi quét lại:</span></li>
+          </ul>
+          <div class="code"><pre>Get-ChildItem "C:\Program Files\Common Files\VST3\VoxWarp.vst3" -Recurse | Unblock-File</pre><button type="button" class="copy">Copy</button></div>
+        </div>
+      </details>
+    </div>
+
+    <p class="uninstall">
+      <span lang="en"><b>Uninstall:</b> Windows: Settings → Apps → Installed apps → VoxWarp → Uninstall. macOS: delete <code>VoxWarp.component</code> and <code>VoxWarp.vst3</code> from <code>/Library/Audio/Plug-Ins/</code>. Your presets are kept. Full details are in the <a href="https://github.com/vuongnq01102000/VoxWarp-Releases#uninstalling">README</a> and the PDF manual.</span>
+      <span lang="vi"><b>Gỡ cài đặt:</b> Windows: Settings → Apps → Installed apps → VoxWarp → Uninstall. macOS: xoá <code>VoxWarp.component</code> và <code>VoxWarp.vst3</code> trong <code>/Library/Audio/Plug-Ins/</code>. Preset của bạn vẫn được giữ. Chi tiết trong <a href="https://github.com/vuongnq01102000/VoxWarp-Releases#gỡ-cài-đặt">README</a> và sách hướng dẫn PDF.</span>
+    </p>
   </div>
 </section>
 
@@ -422,6 +653,30 @@
       ? '<span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span>'
       : '<span lang="en">Download for macOS</span><span lang="vi">Tải cho macOS</span>';
   }
+
+
+  // ---- install tabs (your system first) and copy buttons ----
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const showTab = (id) => tabs.forEach(t => {
+    const on = t.id === id;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => showTab(t.id));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      showTab(next.id); next.focus();
+    });
+  });
+  showTab(os === "win" ? "tab-win" : "tab-mac");
+  document.querySelectorAll(".code .copy").forEach(btn => btn.addEventListener("click", () => {
+    const text = btn.parentElement.querySelector("pre").textContent;
+    const done = () => { btn.textContent = "✓"; btn.classList.add("done"); setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+  }));
 
   // ---- the latest release: direct file links, sizes and the version ----
   const mb = (bytes) => (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + " MB";
