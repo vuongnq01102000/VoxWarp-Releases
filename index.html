@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxWarp: reverse swells and vocal chops, on the bar line</title>
+<meta name="description" content="VoxWarp is a free AU / VST3 vocal effect for macOS and Windows: tempo-synced reverse swells and vocal chops, rendered offline and dragged into your DAW as a bar-aligned 24-bit WAV.">
+<meta property="og:title" content="VoxWarp: reverse swells and vocal chops, on the bar line">
+<meta property="og:description" content="Capture a vocal, swipe a syllable, drag a bar-aligned 24-bit WAV into your DAW. AU + VST3, macOS and Windows.">
+<meta property="og:image" content="https://vuongnq01102000.github.io/VoxWarp-Releases/assets/ui_overview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090C10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090C10'/%3E%3Crect x='6' y='13' width='3' height='6' rx='1.5' fill='%23FFB020'/%3E%3Crect x='11' y='9' width='3' height='14' rx='1.5' fill='%23FFB020'/%3E%3Crect x='16' y='6' width='3' height='20' rx='1.5' fill='%2300E5FF'/%3E%3Crect x='21' y='10' width='3' height='12' rx='1.5' fill='%2300E5FF'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --oled: #090C10; --grid: #1A2029; --tray: #232933; --tray-line: #343C49; --tray-text: #B4BFCD;
+    --alu-top: #E9EDF2; --alu-bottom: #D4DBE4; --deck-top: #D4DCE6; --deck-bottom: #C2CCD8;
+    --ink: #111827; --muted: #6B7280; --cyan: #00E5FF; --amber: #FFB020; --green: #34D399;
+    --radius: 14px;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--alu-bottom); -webkit-font-smoothing: antialiased; line-height: 1.55; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  html[data-lang="en"] [lang="vi"], html[data-lang="vi"] [lang="en"] { display: none !important; }
+
+  .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+  /* ---- nav ---- */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(9, 12, 16, .86); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--grid); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 58px; color: #E5EAF0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .14em; text-decoration: none; }
+  .brand small { font-weight: 600; letter-spacing: .04em; color: #7D8896; font-size: 11px; }
+  nav .links { display: flex; gap: 20px; margin-left: auto; font-size: 14px; }
+  nav .links a { text-decoration: none; color: #AAB4C2; }
+  nav .links a:hover { color: #fff; }
+  .pill { display: inline-flex; border: 1px solid var(--tray-line); border-radius: 999px; overflow: hidden; background: var(--tray); }
+  .pill button { all: unset; cursor: pointer; padding: 5px 11px; font: 700 11px/1 var(--sans); letter-spacing: .08em; color: var(--tray-text); }
+  .pill button[aria-pressed="true"] { background: var(--cyan); color: var(--oled); }
+  .pill button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+  /* ---- hero ---- */
+  .hero { background: radial-gradient(1200px 500px at 70% -10%, rgba(0, 229, 255, .10), transparent 60%),
+                      radial-gradient(900px 420px at 10% 0%, rgba(255, 176, 32, .08), transparent 60%), var(--oled);
+          color: #E9EEF4; padding: 84px 0 72px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .eyebrow { font: 700 12px/1 var(--mono); letter-spacing: .18em; color: var(--cyan); text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; margin: 16px 0 18px; letter-spacing: -.02em; }
+  h1 .swell { color: var(--amber); } h1 .chop { color: var(--cyan); }
+  .lede { font-size: 18px; color: #AEB8C6; max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(#1DEBFF, #00C4DB); color: #04121A; box-shadow: 0 0 0 1px rgba(0, 229, 255, .5), 0 8px 24px rgba(0, 229, 255, .22); }
+  .btn-ghost { color: #DDE4EC; border: 1px solid #2C3440; background: rgba(255, 255, 255, .03); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .meta { margin-top: 16px; font-size: 13px; color: #7D8896; }
+  .meta b { color: #C4CCD6; font-weight: 600; }
+
+  .screen { position: relative; border-radius: 16px; padding: 16px; background: linear-gradient(#E9EDF2, #CFD6E0); box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 1px 0 #fff; }
+  .screen::before, .screen::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #9AA4B1); top: 6px; }
+  .screen::before { left: 6px; } .screen::after { right: 6px; }
+  .oled { position: relative; background: var(--oled); border-radius: 9px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8), 0 1px 0 #fff; overflow: hidden; aspect-ratio: 16 / 9; }
+  .oled svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font: 700 10.5px/1 var(--mono); letter-spacing: .1em; color: #59636F; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes sweep { 0% { transform: translateX(0); opacity: 0; } 4% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(var(--sweep)); opacity: 0; } }
+  @keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+  .bar { transform-box: fill-box; transform-origin: center; animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .playhead { animation: sweep 4.2s linear 1.4s infinite; }
+  .downbeat { animation: pulse 2.1s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .bar, .playhead, .downbeat { animation: none; } .playhead { display: none; } }
+
+  /* ---- sections ---- */
+  section { padding: 84px 0; }
+  .alu { background: linear-gradient(var(--alu-top), var(--alu-bottom)); }
+  .deck { background: linear-gradient(var(--deck-top), var(--deck-bottom)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -.015em; margin: 10px 0 14px; }
+  .kicker { font: 700 12px/1 var(--mono); letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  .sub { color: #4B5563; font-size: 17px; max-width: 40em; margin: 0 0 40px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+  .step { background: linear-gradient(#F4F6F9, #E3E8EE); border: 1px solid #C3CBD6; border-radius: var(--radius); padding: 22px 20px; box-shadow: 0 2px 0 #B4BDC9, inset 0 1px 0 #fff; }
+  .step::before { counter-increment: step; content: "0" counter(step); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--tray); color: var(--cyan); font: 800 13px/1 var(--mono); margin-bottom: 14px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5); }
+  .step h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: .04em; }
+  .step p { margin: 0; color: #4B5563; font-size: 14.5px; }
+
+  .engines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .engine { background: var(--tray); color: #DCE3EB; border-radius: 18px; padding: 26px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .7); display: flex; flex-direction: column; }
+  .engine .tag { display: inline-flex; align-items: center; gap: 8px; font: 800 13px/1 var(--mono); letter-spacing: .14em; }
+  .engine .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent); }
+  .engine.chop .tag { color: var(--cyan); } .engine.swell .tag { color: var(--amber); }
+  .engine h3 { font-size: 22px; margin: 14px 0 8px; color: #fff; }
+  .engine > p { color: #9FAAB8; margin: 0 0 18px; }
+  .engine ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; font-size: 14.5px; }
+  .engine li { padding-left: 20px; position: relative; color: #C9D1DB; }
+  .engine li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 2px; border-radius: 2px; }
+  .engine.chop li::before { background: var(--cyan); } .engine.swell li::before { background: var(--amber); }
+  .engine b { color: #fff; font-weight: 650; }
+  .engine img { margin-top: auto; border-radius: 10px; border: 1px solid var(--tray-line); }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat { padding: 22px; border-radius: var(--radius); background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 1px 0 #AAB4C1; }
+  .feat .led { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 14px; }
+  .feat h3 { margin: 0 0 6px; font-size: 16px; }
+  .feat p { margin: 0; color: #4B5563; font-size: 14.5px; }
+
+  .shot { border-radius: 16px; overflow: hidden; box-shadow: 0 24px 50px rgba(17, 24, 39, .28); border: 1px solid #AEB8C5; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .presets span { font: 700 12px/1 var(--mono); letter-spacing: .06em; padding: 9px 12px; border-radius: 8px; background: var(--tray); color: var(--tray-text); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5); }
+  .presets span em { font-style: normal; color: #5C6775; margin-right: 6px; }
+
+  /* ---- download ---- */
+  .dl { background: var(--oled); color: #E6EBF1; }
+  .dl .sub { color: #98A3B1; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card { position: relative; border-radius: 18px; padding: 28px; background: linear-gradient(#141A22, #0E1218); border: 1px solid #222A35; }
+  .card.recommended { border-color: rgba(0, 229, 255, .55); box-shadow: 0 0 0 1px rgba(0, 229, 255, .35), 0 0 40px rgba(0, 229, 255, .10); }
+  .card .badge { position: absolute; top: 18px; right: 18px; font: 800 10px/1 var(--mono); letter-spacing: .12em; color: var(--oled); background: var(--cyan); padding: 6px 8px; border-radius: 6px; display: none; }
+  .card.recommended .badge { display: block; }
+  .card h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; margin: 0 0 4px; }
+  .card h3 svg { width: 26px; height: 26px; }
+  .card .req { color: #8792A0; font-size: 14px; margin: 0 0 20px; }
+  .card .files { display: grid; gap: 10px; }
+  .file { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 10px; text-decoration: none; background: #1A212B; border: 1px solid #28313D; transition: border-color .15s, background .15s; }
+  .file:hover { border-color: #3B4655; background: #1F2732; }
+  .file.main { background: linear-gradient(#1DEBFF, #00C4DB); color: #04121A; border: 0; font-weight: 700; }
+  .file .name { flex: 1; min-width: 0; }
+  .file .name small { display: block; font: 500 12px/1.3 var(--mono); opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file .size { font: 600 12px/1 var(--mono); opacity: .7; }
+  .file svg { width: 18px; height: 18px; flex: none; }
+  .manuals { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .manuals .file { flex: 1 1 260px; }
+  .note { margin-top: 26px; padding: 16px 18px; border-radius: 12px; background: rgba(255, 176, 32, .07); border: 1px solid rgba(255, 176, 32, .28); color: #D9C9A8; font-size: 14px; }
+  .note b { color: var(--amber); }
+  kbd { font: 700 12px/1 var(--mono); padding: 3px 6px; border-radius: 5px; background: #2A323D; border: 1px solid #3A4452; border-bottom-width: 2px; color: #E6EBF1; }
+
+  .hosts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; color: #6B7684; font-weight: 700; font-size: 14px; letter-spacing: .03em; }
+
+  .specs { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .specs th, .specs td { text-align: left; padding: 12px 0; border-bottom: 1px solid #BFC8D3; vertical-align: top; }
+  .specs th { width: 32%; color: var(--muted); font-weight: 600; }
+
+  footer { background: var(--oled); color: #6B7684; font-size: 13px; padding: 34px 0; border-top: 1px solid var(--grid); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  footer a { color: #9AA5B3; text-decoration: none; } footer a:hover { color: #fff; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .engines, .cards { grid-template-columns: minmax(0, 1fr); }
+    h1 { overflow-wrap: anywhere; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .grid3 { grid-template-columns: 1fr; }
+    nav .links { display: none; }
+    .pill { margin-left: auto; }
+  }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } section { padding: 64px 0; } .hero { padding: 56px 0; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.5-1-2.4-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5l7.4-1v7.1H3V5.5zm0 13l7.4 1v-7H3v6zm8.3 1.1L21 21v-8.4h-9.7v7zm0-15.2v7.2H21V3l-9.7 1.4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h14v16H5zM12 4v3m0 2v2m0 2v2m-1 0h2v3h-2z"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="4" height="6" rx="2" fill="#FFB020"/><rect x="10" y="8" width="4" height="16" rx="2" fill="#FFB020"/><rect x="16" y="4" width="4" height="24" rx="2" fill="#00E5FF"/><rect x="22" y="10" width="4" height="12" rx="2" fill="#00E5FF"/></svg>
+      VOXWARP <small class="version-label">v1.0.0</small>
+    </a>
+    <div class="links">
+      <a href="#how"><span lang="en">How it works</span><span lang="vi">Cách dùng</span></a>
+      <a href="#engines"><span lang="en">Engines</span><span lang="vi">Hiệu ứng</span></a>
+      <a href="#features"><span lang="en">Features</span><span lang="vi">Tính năng</span></a>
+      <a href="#download"><span lang="en">Download</span><span lang="vi">Tải về</span></a>
+    </div>
+    <div class="pill" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AU · VST3 · macOS · Windows</div>
+      <h1>
+        <span lang="en"><span class="swell">Reverse swells</span> and <span class="chop">vocal chops</span>, right on the bar line.</span>
+        <span lang="vi"><span class="swell">Reverse swell</span> và <span class="chop">chop giọng</span>, đúng từng ô nhịp.</span>
+      </h1>
+      <p class="lede">
+        <span lang="en">Capture a vocal, swipe the syllable you want, and VoxWarp renders a tempo-synced swell and chop run. Drag the 24-bit WAV onto any bar start and it lands on the downbeat.</span>
+        <span lang="vi">Thu một câu hát, quét chọn âm tiết bạn muốn, VoxWarp sẽ render swell và chop theo đúng tempo. Kéo file WAV 24-bit vào đầu bất kỳ ô nhịp nào, câu hát rơi đúng phách mạnh.</span>
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" id="hero-download" href="#download">
+          <svg><use href="#i-down"/></svg>
+          <span id="hero-download-text"><span lang="en">Download</span><span lang="vi">Tải về</span></span>
+        </a>
+        <a class="btn btn-ghost" href="#how"><span lang="en">See how it works</span><span lang="vi">Xem cách dùng</span></a>
+      </div>
+      <p class="meta">
+        <span lang="en"><b class="version-label">v1.0.0</b> · Apple Silicon + Intel · Windows 10 / 11 x64 · English | Tiếng Việt</span>
+        <span lang="vi"><b class="version-label">v1.0.0</b> · Apple Silicon + Intel · Windows 10 / 11 x64 · Tiếng Việt | English</span>
+      </p>
+    </div>
+
+    <div>
+      <div class="screen">
+        <div class="oled"><svg id="viz" viewBox="0 0 640 360" preserveAspectRatio="none" role="img" aria-label="A reverse swell rising into lead-in chops, then the vocal phrase starting on the downbeat"></svg></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#FFB020"></i>REVERSE SWELL</span>
+        <span><i style="background:#00E5FF"></i>CHOP ENGINE</span>
+        <span><i style="background:#E9EEF4"></i><span lang="en">PHRASE ON 1.1</span><span lang="vi">CÂU HÁT Ở 1.1</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="alu" id="how">
+  <div class="wrap">
+    <div class="kicker"><span lang="en">Workflow</span><span lang="vi">Quy trình</span></div>
+    <h2><span lang="en">Four moves. No bouncing, no nudging.</span><span lang="vi">Bốn thao tác. Không bounce, không chỉnh lệch.</span></h2>
+    <p class="sub"><span lang="en">VoxWarp renders offline on a background thread, so every result is exact to the sample and in time with your session.</span><span lang="vi">VoxWarp render ngoài thời gian thực trên một luồng nền, nên mọi kết quả đều chính xác đến từng sample và khớp tempo với project.</span></p>
+    <div class="steps">
+      <div class="step"><h3>CAPTURE / DROP WAV</h3><p><span lang="en">Record up to 15 s from the track, or drop a WAV, AIFF or FLAC. The first phrase is selected for you.</span><span lang="vi">Thu tối đa 15 giây từ track, hoặc thả file WAV, AIFF, FLAC. Câu đầu tiên được tự động chọn.</span></p></div>
+      <div class="step"><h3>SWIPE TO SELECT</h3><p><span lang="en">Drag across the waveform to pick the syllable. The amber handle becomes the downbeat of the export.</span><span lang="vi">Kéo qua dạng sóng để chọn âm tiết. Tay nắm màu hổ phách sẽ là phách mạnh của file xuất.</span></p></div>
+      <div class="step"><h3>TWEAK &amp; LISTEN</h3><p><span lang="en">Pick a preset, turn a knob, let go: AUTO-PREVIEW plays the new render about 25 ms later.</span><span lang="vi">Chọn preset, xoay núm rồi thả tay: AUTO-PREVIEW phát bản render mới sau khoảng 25 ms.</span></p></div>
+      <div class="step"><h3>DRAG TO DAW</h3><p><span lang="en">Drop the 24-bit WAV on a bar line. The phrase, or the swell climax, lands on the downbeat.</span><span lang="vi">Thả file WAV 24-bit vào một vạch nhịp. Câu hát, hoặc đỉnh swell, rơi đúng phách mạnh.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="deck" id="engines">
+  <div class="wrap">
+    <div class="kicker"><span lang="en">Two engines</span><span lang="vi">Hai bộ hiệu ứng</span></div>
+    <h2><span lang="en">One syllable in, a whole transition out.</span><span lang="vi">Một âm tiết vào, cả một đoạn chuyển ra.</span></h2>
+    <p class="sub"><span lang="en">Use either engine alone or chain both: swell, then lead-in chops, then your phrase.</span><span lang="vi">Dùng riêng từng bộ hoặc nối cả hai: swell, rồi chop dẫn vào, rồi câu hát.</span></p>
+    <div class="engines">
+      <article class="engine chop">
+        <span class="tag">CHOP ENGINE</span>
+        <h3><span lang="en">Tempo-synced stutter, built to lead in.</span><span lang="vi">Stutter theo tempo, sinh ra để dẫn vào câu.</span></h3>
+        <p><span lang="en">Chops land right before the phrase (LEAD-IN) or echo after it (TAIL).</span><span lang="vi">Chop đặt ngay trước câu hát (LEAD-IN) hoặc vang sau nó (TAIL).</span></p>
+        <ul>
+          <li lang="en"><b>SELECTION</b> repeats the word; <b>GRID CHOP</b> slices 1/4 to 1/32 and 1/16T</li>
+          <li lang="vi"><b>SELECTION</b> lặp lại cả từ; <b>GRID CHOP</b> cắt từ 1/4 đến 1/32 và 1/16T</li>
+          <li lang="en">1–16 <b>REPEATS</b>, <b>GATE</b> 25–100 %, <b>BUILD</b> from −14 dB</li>
+          <li lang="vi">1–16 <b>REPEATS</b>, <b>GATE</b> 25–100 %, <b>BUILD</b> từ −14 dB</li>
+          <li lang="en">8-step <b>PATTERN</b>: ON, ACCENT (+3 dB), REST</li>
+          <li lang="vi"><b>PATTERN</b> 8 bước: ON, ACCENT (+3 dB), REST</li>
+          <li lang="en"><b>PITCH</b> ±12 st with RAMP, envelope-preserving <b>FORMANT</b></li>
+          <li lang="vi"><b>PITCH</b> ±12 st kèm RAMP, <b>FORMANT</b> giữ đường bao phổ</li>
+          <li lang="en"><b>TAPE STOP</b>, PING-PONG, PHONE, AUTO-PAN, SWELL SEND, MIX</li>
+          <li lang="vi"><b>TAPE STOP</b>, PING-PONG, PHONE, AUTO-PAN, SWELL SEND, MIX</li>
+        </ul>
+        <img src="assets/ui_chop_engine.png" alt="The CHOP ENGINE panel" loading="lazy" width="2088" height="688">
+      </article>
+      <article class="engine swell">
+        <span class="tag">REVERSE SWELL</span>
+        <h3><span lang="en">A reverse "suck-in" that peaks on the one.</span><span lang="vi">Reverb ngược "hút vào", đạt đỉnh ngay phách một.</span></h3>
+        <p><span lang="en">The swell always ends exactly where your phrase begins.</span><span lang="vi">Swell luôn kết thúc đúng chỗ câu hát bắt đầu.</span></p>
+        <ul>
+          <li lang="en">1/4, 1/2, 1 or 2 bars at the host tempo</li>
+          <li lang="vi">Dài 1/4, 1/2, 1 hoặc 2 ô nhịp theo tempo của DAW</li>
+          <li lang="en"><b>HEAD</b> mode: only the first 140 ms feeds the reverb, so no word bleeds in</li>
+          <li lang="vi">Chế độ <b>HEAD</b>: chỉ 140 ms đầu đi vào reverb, từ sau không lọt vào</li>
+          <li lang="en"><b>SIZE</b>, <b>TONE</b>, <b>WIDTH</b> up to 150 %, tempo-locked <b>TREMOLO</b></li>
+          <li lang="vi"><b>SIZE</b>, <b>TONE</b>, <b>WIDTH</b> tới 150 %, <b>TREMOLO</b> khoá theo tempo</li>
+          <li lang="en"><b>DUCK</b> clears the climax right where the vocal enters</li>
+          <li lang="vi"><b>DUCK</b> hạ đỉnh swell đúng lúc giọng hát vào</li>
+          <li lang="en">Swell-only export that ends at the climax</li>
+          <li lang="vi">Xuất riêng swell, kết thúc ngay tại đỉnh</li>
+        </ul>
+        <img src="assets/ui_reverse_swell.png" alt="The REVERSE SWELL panel" loading="lazy" width="2088" height="688">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alu" id="features">
+  <div class="wrap">
+    <div class="kicker"><span lang="en">Built for the session</span><span lang="vi">Sinh ra cho phòng thu</span></div>
+    <h2><span lang="en">Feels like hardware. Lands like a sample.</span><span lang="vi">Cảm giác như phần cứng. Chính xác như sample.</span></h2>
+    <p class="sub"><span lang="en">A brushed-aluminium face with an OLED-style screen, and the details that keep your timeline clean.</span><span lang="vi">Mặt nhôm xước với màn hình kiểu OLED, cùng những chi tiết giữ timeline của bạn gọn gàng.</span></p>
+    <div class="shot"><img src="assets/ui_overview.png" alt="The full VoxWarp window" loading="lazy" width="2112" height="1320"></div>
+    <div class="grid3" style="margin-top:28px">
+      <div class="feat"><div class="led" style="background:#34D399"></div><h3>BAR-ALIGN</h3><p><span lang="en">Silence is added up front so the phrase, or the swell climax, sits on a downbeat.</span><span lang="vi">Thêm khoảng lặng phía trước để câu hát, hoặc đỉnh swell, nằm đúng phách mạnh.</span></p></div>
+      <div class="feat"><div class="led" style="background:#00E5FF"></div><h3>AUTO-PREVIEW</h3><p><span lang="en">Every knob release re-renders and plays. Press <kbd>SPACE</kbd> to replay; right-click for the dry syllable.</span><span lang="vi">Mỗi lần thả núm là render và phát lại. Nhấn <kbd>SPACE</kbd> để nghe lại; chuột phải để nghe âm gốc.</span></p></div>
+      <div class="feat"><div class="led" style="background:#FFB020"></div><h3><span lang="en">Clean output</span><span lang="vi">Đầu ra sạch</span></h3><p><span lang="en">OUT GAIN into a 4× oversampled soft clipper: every export stays under −0.3 dBFS.</span><span lang="vi">OUT GAIN qua bộ soft clipper oversample 4×: mọi file xuất đều dưới −0.3 dBFS.</span></p></div>
+      <div class="feat"><div class="led" style="background:#F472B6"></div><h3><span lang="en">Presets</span><span lang="vi">Preset</span></h3><p><span lang="en">12 factory presets to start from, and your own user presets with SAVE.</span><span lang="vi">12 preset có sẵn để bắt đầu, và preset riêng của bạn với nút SAVE.</span></p></div>
+      <div class="feat"><div class="led" style="background:#A78BFA"></div><h3><span lang="en">Real-time safe</span><span lang="vi">An toàn thời gian thực</span></h3><p><span lang="en">Rendering runs off the audio thread, which never allocates memory or locks.</span><span lang="vi">Việc render chạy ngoài luồng audio; luồng audio không bao giờ cấp phát bộ nhớ hay khoá.</span></p></div>
+      <div class="feat"><div class="led" style="background:#E9EEF4;box-shadow:0 0 0 1px #9CA3AF"></div><h3>EN | VI</h3><p><span lang="en">The whole interface, quick guide and manual in English and Vietnamese.</span><span lang="vi">Toàn bộ giao diện, hướng dẫn nhanh và sách hướng dẫn bằng tiếng Anh và tiếng Việt.</span></p></div>
+    </div>
+    <div class="presets" aria-label="Factory presets">
+      <span><em>01</em>Default</span><span><em>02</em>UK Rap</span><span><em>03</em>Trap</span><span><em>04</em>Pop Ballad</span>
+      <span><em>05</em>Dark R&amp;B</span><span><em>06</em>Radio Glitch</span><span><em>07</em>Rhythmic Gate</span><span><em>08</em>Octave Riser</span>
+      <span><em>09</em>Chopped &amp; Screwed</span><span><em>10</em>Reverse Vocal</span><span><em>11</em>Hyperpop</span><span><em>12</em>Subtle Transition</span>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <div class="wrap">
+    <div class="kicker" style="color:#6B7684"><span lang="en">Download</span><span lang="vi">Tải về</span> · <span class="version-label">v1.0.0</span></div>
+    <h2><span lang="en">Get VoxWarp</span><span lang="vi">Tải VoxWarp</span></h2>
+    <p class="sub"><span lang="en">Each installer includes the plugin and both PDF manuals.</span><span lang="vi">Mỗi bộ cài gồm plugin và cả hai sách hướng dẫn PDF.</span></p>
+
+    <div class="cards">
+      <div class="card" id="card-mac">
+        <span class="badge"><span lang="en">YOUR SYSTEM</span><span lang="vi">MÁY CỦA BẠN</span></span>
+        <h3><svg><use href="#i-apple"/></svg>macOS</h3>
+        <p class="req"><span lang="en">macOS 11 or later · Apple Silicon + Intel · Audio Unit + VST3</span><span lang="vi">macOS 11 trở lên · Apple Silicon + Intel · Audio Unit + VST3</span></p>
+        <div class="files">
+          <a class="file main" data-asset="_macOS_Installer.pkg" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+            <svg><use href="#i-down"/></svg>
+            <span class="name"><span lang="en">Download for macOS</span><span lang="vi">Tải cho macOS</span><small class="fname">VoxWarp_v1.0.0_macOS_Installer.pkg</small></span>
+            <span class="size"></span>
+          </a>
+        </div>
+      </div>
+      <div class="card" id="card-win">
+        <span class="badge"><span lang="en">YOUR SYSTEM</span><span lang="vi">MÁY CỦA BẠN</span></span>
+        <h3><svg><use href="#i-win"/></svg>Windows</h3>
+        <p class="req"><span lang="en">Windows 10 / 11 · 64-bit · VST3</span><span lang="vi">Windows 10 / 11 · 64-bit · VST3</span></p>
+        <div class="files">
+          <a class="file main" data-asset="_Windows_Installer.exe" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+            <svg><use href="#i-down"/></svg>
+            <span class="name"><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span><small class="fname">VoxWarp_v1.0.0_Windows_Installer.exe</small></span>
+            <span class="size"></span>
+          </a>
+          <a class="file" data-asset="_Windows_VST3.zip" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+            <svg><use href="#i-zip"/></svg>
+            <span class="name"><span lang="en">Zip, no installer</span><span lang="vi">Bản zip, không cần bộ cài</span><small class="fname">VoxWarp_v1.0.0_Windows_VST3.zip</small></span>
+            <span class="size"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="manuals">
+      <a class="file" data-asset="VoxWarp_User_Manual_EN.pdf" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+        <svg><use href="#i-doc"/></svg><span class="name">User Manual · English<small>PDF</small></span><span class="size"></span>
+      </a>
+      <a class="file" data-asset="VoxWarp_User_Manual_VI.pdf" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+        <svg><use href="#i-doc"/></svg><span class="name">Hướng dẫn sử dụng · Tiếng Việt<small>PDF</small></span><span class="size"></span>
+      </a>
+    </div>
+
+    <div class="note">
+      <span lang="en"><b>First launch:</b> the installers are not yet signed by Apple or Microsoft, so your system will ask once. On macOS, right-click the <code>.pkg</code> and choose <b>Open</b> (or System Settings → Privacy &amp; Security → Open Anyway). On Windows, click <b>More info → Run anyway</b>. For the zip, run <code>Install_VoxWarp.bat</code> as administrator.</span>
+      <span lang="vi"><b>Lần cài đầu tiên:</b> bộ cài chưa được Apple hoặc Microsoft ký số, nên hệ thống sẽ hỏi một lần. Trên macOS, chuột phải vào file <code>.pkg</code> và chọn <b>Open</b> (hoặc System Settings → Privacy &amp; Security → Open Anyway). Trên Windows, bấm <b>More info → Run anyway</b>. Với bản zip, chạy <code>Install_VoxWarp.bat</code> bằng quyền administrator.</span>
+    </div>
+
+    <div class="hosts" aria-label="Tested hosts">
+      <span>Logic Pro</span><span>GarageBand</span><span>FL Studio</span><span>Ableton Live</span><span>Reaper</span><span>Studio One</span><span>Cubase</span><span>Bitwig</span>
+    </div>
+  </div>
+</section>
+
+<section class="alu">
+  <div class="wrap">
+    <div class="kicker"><span lang="en">Specifications</span><span lang="vi">Thông số</span></div>
+    <h2 style="margin-bottom:24px"><span lang="en">Under the hood</span><span lang="vi">Bên trong</span></h2>
+    <table class="specs">
+      <tr><th><span lang="en">Formats</span><span lang="vi">Định dạng</span></th><td><span lang="en">macOS: Audio Unit + VST3, Universal Binary (arm64 + x86_64). Windows: VST3, x64.</span><span lang="vi">macOS: Audio Unit + VST3, Universal Binary (arm64 + x86_64). Windows: VST3, x64.</span></td></tr>
+      <tr><th><span lang="en">Sample rates</span><span lang="vi">Tần số lấy mẫu</span></th><td><span lang="en">44.1 – 96 kHz; captures up to 15 s</span><span lang="vi">44.1 – 96 kHz; thu tối đa 15 giây</span></td></tr>
+      <tr><th><span lang="en">Export</span><span lang="vi">Xuất file</span></th><td><span lang="en">24-bit WAV at the host sample rate, peak ≤ −0.3 dBFS, bar-aligned</span><span lang="vi">WAV 24-bit theo tần số của DAW, đỉnh ≤ −0.3 dBFS, căn theo ô nhịp</span></td></tr>
+      <tr><th><span lang="en">Processing</span><span lang="vi">Xử lý</span></th><td><span lang="en">Offline rendering on a background thread; no allocation on the audio thread</span><span lang="vi">Render ngoài thời gian thực trên luồng nền; luồng audio không cấp phát bộ nhớ</span></td></tr>
+      <tr><th><span lang="en">Languages</span><span lang="vi">Ngôn ngữ</span></th><td>English, Tiếng Việt</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© VoxWarp · <span class="version-label">v1.0.0</span></span>
+    <a href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases"><span lang="en">All releases</span><span lang="vi">Tất cả phiên bản</span></a>
+    <a href="https://github.com/vuongnq01102000/VoxWarp-Releases"><span lang="en">GitHub</span><span lang="vi">GitHub</span></a>
+    <a href="#top" style="margin-left:auto"><span lang="en">Back to top ↑</span><span lang="vi">Lên đầu trang ↑</span></a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ---- language: ?lang=vi, then the saved choice, then the browser language ----
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  let saved = null;
+  try { saved = localStorage.getItem("voxwarp-lang"); } catch (e) {}
+  const initial = params.get("lang") || saved || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en");
+  const setLang = (lang) => {
+    lang = lang === "vi" ? "vi" : "en";
+    root.dataset.lang = lang;
+    root.lang = lang;
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+    try { localStorage.setItem("voxwarp-lang", lang); } catch (e) {}
+  };
+  setLang(initial);
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+
+  // ---- your system ----
+  const ua = navigator.userAgent;
+  const os = /Windows/i.test(ua) ? "win" : /Mac OS X|Macintosh/i.test(ua) ? "mac" : null;
+  if (os) {
+    document.getElementById("card-" + os).classList.add("recommended");
+    const hero = document.getElementById("hero-download");
+    hero.href = "#card-" + os;
+    document.getElementById("hero-download-text").innerHTML = os === "win"
+      ? '<span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span>'
+      : '<span lang="en">Download for macOS</span><span lang="vi">Tải cho macOS</span>';
+  }
+
+  // ---- the latest release: direct file links, sizes and the version ----
+  const mb = (bytes) => (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + " MB";
+  fetch("https://api.github.com/repos/vuongnq01102000/VoxWarp-Releases/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(release => {
+      const version = (release.tag_name || "").trim();
+      if (version) document.querySelectorAll(".version-label").forEach(el => el.textContent = version);
+      document.querySelectorAll("[data-asset]").forEach(link => {
+        const asset = (release.assets || []).find(a => a.name.endsWith(link.dataset.asset));
+        if (!asset) return;
+        link.href = asset.browser_download_url;
+        const fname = link.querySelector(".fname");
+        if (fname) fname.textContent = asset.name;
+        link.querySelector(".size").textContent = mb(asset.size);
+      });
+      if (os) {
+        const main = document.querySelector("#card-" + os + " .file.main");
+        if (main && main.href.includes("/download/")) document.getElementById("hero-download").href = main.href;
+      }
+    })
+    .catch(() => { /* links stay on the release page */ });
+
+  // ---- hero: swell -> lead-in chops -> phrase on the downbeat ----
+  const svg = document.getElementById("viz");
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 640, H = 360, mid = 188, step = 4, barW = 2.6;
+  const el = (name, attrs) => { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // grid + ruler
+  const beat = 50, downbeat = 400;
+  for (let x = downbeat % beat; x < W; x += beat) {
+    const isBar = Math.round((x - downbeat) / beat) % 4 === 0;
+    svg.appendChild(el("line", { x1: x, y1: 34, x2: x, y2: H - 22, stroke: isBar ? "#26303C" : "#161C24", "stroke-width": 1 }));
+    if (isBar) {
+      const n = Math.round((x - downbeat) / (beat * 4));
+      const t = el("text", { x: x + 5, y: 26, fill: n === 0 ? "#FFB020" : "#4A5563", "font-size": 11, "font-family": "ui-monospace, Menlo, monospace", "font-weight": 700 });
+      t.textContent = (n + 1) + ".1";
+      svg.appendChild(t);
+    }
+  }
+  svg.appendChild(el("line", { x1: 0, y1: mid, x2: W, y2: mid, stroke: "#1A2029", "stroke-width": 1 }));
+
+  const g = el("g", {});
+  svg.appendChild(g);
+  const bar = (x, amp, color, delay) => {
+    const h = Math.max(1.2, amp * 128);
+    const r = el("rect", { x: x, y: mid - h, width: barW, height: h * 2, rx: 1, fill: color, class: "bar" });
+    r.style.animationDelay = delay.toFixed(3) + "s";
+    g.appendChild(r);
+  };
+
+  // reverse swell: rises (t^3) into the first chop
+  const swellStart = 36, swellEnd = 200;
+  for (let x = swellStart; x < swellEnd; x += step) {
+    const t = (x - swellStart) / (swellEnd - swellStart);
+    bar(x, (0.06 + 0.88 * t * t * t) * (0.7 + 0.3 * rand()), "#FFB020", t * 0.7);
+  }
+  // lead-in chops: 8 x 1/16 (25 px), gated, building up
+  for (let k = 0; k < 8; k++) {
+    const x0 = swellEnd + k * 25, level = 0.42 + 0.5 * (k / 7);
+    for (let x = x0; x < x0 + 19; x += step) {
+      const env = Math.min(1, (x - x0) / 4) * (1 - Math.max(0, (x - x0 - 13) / 6));
+      bar(x, level * env * (0.75 + 0.25 * rand()), "#00E5FF", 0.7 + k * 0.08 + (x - x0) * 0.002);
+    }
+  }
+  // the phrase, from the downbeat
+  for (let x = downbeat; x < W - 20; x += step) {
+    const t = (x - downbeat) / (W - 20 - downbeat);
+    const word = Math.abs(Math.sin(t * Math.PI * 3.2)) * 0.75 + 0.15;
+    bar(x, word * (1 - t * 0.35) * (0.7 + 0.3 * rand()), "#E9EEF4", 1.4 + t * 0.4);
+  }
+  // downbeat marker + playhead
+  svg.appendChild(el("rect", { class: "downbeat", x: downbeat - 1, y: 34, width: 2, height: H - 56, fill: "#FFB020", opacity: 0.8 }));
+  const ph = el("rect", { class: "playhead", x: swellStart, y: 34, width: 1.5, height: H - 56, fill: "#FFFFFF" });
+  ph.style.setProperty("--sweep", (W - 20 - swellStart) + "px");
+  svg.appendChild(ph);
+})();
+</script>
+</body>
+</html>
