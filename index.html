@@ -324,9 +324,9 @@
         <h3><svg><use href="#i-apple"/></svg>macOS</h3>
         <p class="req"><span lang="en">macOS 11 or later · Apple Silicon + Intel · Audio Unit + VST3</span><span lang="vi">macOS 11 trở lên · Apple Silicon + Intel · Audio Unit + VST3</span></p>
         <div class="files">
-          <a class="file main" data-asset="_macOS_Installer.pkg" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+          <a class="file main" data-asset="_macOS_Installer.pkg" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_macOS_Installer.pkg">
             <svg><use href="#i-down"/></svg>
-            <span class="name"><span lang="en">Download for macOS</span><span lang="vi">Tải cho macOS</span><small class="fname">VoxWarp_v1.0.0_macOS_Installer.pkg</small></span>
+            <span class="name"><span lang="en">Download for macOS</span><span lang="vi">Tải cho macOS</span><small class="fname">VoxWarp_macOS_Installer.pkg</small></span>
             <span class="size"></span>
           </a>
         </div>
@@ -336,14 +336,14 @@
         <h3><svg><use href="#i-win"/></svg>Windows</h3>
         <p class="req"><span lang="en">Windows 10 / 11 · 64-bit · VST3</span><span lang="vi">Windows 10 / 11 · 64-bit · VST3</span></p>
         <div class="files">
-          <a class="file main" data-asset="_Windows_Installer.exe" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+          <a class="file main" data-asset="_Windows_Installer.exe" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_Windows_Installer.exe">
             <svg><use href="#i-down"/></svg>
-            <span class="name"><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span><small class="fname">VoxWarp_v1.0.0_Windows_Installer.exe</small></span>
+            <span class="name"><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span><small class="fname">VoxWarp_Windows_Installer.exe</small></span>
             <span class="size"></span>
           </a>
-          <a class="file" data-asset="_Windows_VST3.zip" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+          <a class="file" data-asset="_Windows_VST3.zip" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_Windows_VST3.zip">
             <svg><use href="#i-zip"/></svg>
-            <span class="name"><span lang="en">Zip, no installer</span><span lang="vi">Bản zip, không cần bộ cài</span><small class="fname">VoxWarp_v1.0.0_Windows_VST3.zip</small></span>
+            <span class="name"><span lang="en">Zip, no installer</span><span lang="vi">Bản zip, không cần bộ cài</span><small class="fname">VoxWarp_Windows_VST3.zip</small></span>
             <span class="size"></span>
           </a>
         </div>
@@ -351,10 +351,10 @@
     </div>
 
     <div class="manuals">
-      <a class="file" data-asset="VoxWarp_User_Manual_EN.pdf" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+      <a class="file" data-asset="VoxWarp_User_Manual_EN.pdf" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_EN.pdf">
         <svg><use href="#i-doc"/></svg><span class="name">User Manual · English<small>PDF</small></span><span class="size"></span>
       </a>
-      <a class="file" data-asset="VoxWarp_User_Manual_VI.pdf" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest">
+      <a class="file" data-asset="VoxWarp_User_Manual_VI.pdf" href="https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_VI.pdf">
         <svg><use href="#i-doc"/></svg><span class="name">Hướng dẫn sử dụng · Tiếng Việt<small>PDF</small></span><span class="size"></span>
       </a>
     </div>
@@ -431,7 +431,9 @@
       const version = (release.tag_name || "").trim();
       if (version) document.querySelectorAll(".version-label").forEach(el => el.textContent = version);
       document.querySelectorAll("[data-asset]").forEach(link => {
-        const asset = (release.assets || []).find(a => a.name.endsWith(link.dataset.asset));
+        // Prefer the versioned file (VoxWarp_v1.2.3_...) over its fixed-name copy (VoxWarp_...).
+        const matches = (release.assets || []).filter(a => a.name.endsWith(link.dataset.asset));
+        const asset = matches.find(a => /_v\d/.test(a.name)) || matches[0];
         if (!asset) return;
         link.href = asset.browser_download_url;
         const fname = link.querySelector(".fname");
