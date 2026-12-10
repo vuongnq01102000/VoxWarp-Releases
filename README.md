@@ -34,15 +34,15 @@ Audition the result inside the plugin, then **drag it into your DAW as a 24-bit 
 ## Download
 
 > [!NOTE]
-> Every file is on the [**latest release page**](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest). The links below point to version 1.0.0.
+> These links always download the **latest version**. Release notes and earlier versions are on the [**Releases page**](https://github.com/vuongnq01102000/VoxWarp-Releases/releases).
 
 | | File | For |
 |---|---|---|
-| 🍎 | [**VoxWarp_v1.0.0_macOS_Installer.pkg**](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_v1.0.0_macOS_Installer.pkg) | macOS 11+, Apple Silicon and Intel: AU + VST3 |
-| 🪟 | [**VoxWarp_v1.0.0_Windows_Installer.exe**](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_v1.0.0_Windows_Installer.exe) | Windows 10 / 11, 64-bit: VST3 |
-| 🗜️ | [VoxWarp_v1.0.0_Windows_VST3.zip](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_v1.0.0_Windows_VST3.zip) | Windows without the installer |
-| 📘 | [User manual (English, PDF)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_User_Manual_EN.pdf) | Included in both installers |
-| 📗 | [Hướng dẫn sử dụng (Tiếng Việt, PDF)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_User_Manual_VI.pdf) | Có sẵn trong cả hai bộ cài |
+| 🍎 | [**macOS installer (.pkg)**](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_macOS_Installer.pkg) | macOS 11+, Apple Silicon and Intel: AU + VST3 |
+| 🪟 | [**Windows installer (.exe)**](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_Windows_Installer.exe) | Windows 10 / 11, 64-bit: VST3 |
+| 🗜️ | [Windows VST3 (.zip)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_Windows_VST3.zip) | Windows without the installer |
+| 📘 | [User manual (English, PDF)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_EN.pdf) | Included in both installers |
+| 📗 | [Hướng dẫn sử dụng (Tiếng Việt, PDF)](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_VI.pdf) | Có sẵn trong cả hai bộ cài |
 
 ## Features
 
@@ -124,13 +124,13 @@ Works with Logic Pro, GarageBand, FL Studio, Ableton Live, Reaper, Studio One, C
 
 **VoxWarp** tạo hiệu ứng **reverse swell** (reverb ngược "hút vào") và **chop** giọng theo nhịp từ một câu hát. Kết quả được render sẵn, căn đúng ô nhịp, và bạn chỉ cần **kéo thả file WAV 24-bit vào DAW**.
 
-- **Tải về:** chọn bộ cài cho [macOS](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_v1.0.0_macOS_Installer.pkg) hoặc [Windows](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_v1.0.0_Windows_Installer.exe) ở bảng [Download](#download).
+- **Tải về:** chọn bộ cài cho [macOS](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_macOS_Installer.pkg) hoặc [Windows](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_Windows_Installer.exe) ở bảng [Download](#download).
 - **Giao diện tiếng Việt:** bấm nút **EN | VI** ở góc trên bên phải của plugin. Tên các nút điều khiển (PITCH, FORMANT…) giữ nguyên tiếng Anh.
 - **Cảnh báo khi cài:** bộ cài chưa được Apple / Microsoft ký số. Trên macOS, chuột phải vào file `.pkg` → **Open**. Trên Windows, bấm **More info → Run anyway**.
-- **Hướng dẫn đầy đủ:** [VoxWarp_User_Manual_VI.pdf](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/download/v1.0.0/VoxWarp_User_Manual_VI.pdf) (cũng được cài kèm plugin).
+- **Hướng dẫn đầy đủ:** [VoxWarp_User_Manual_VI.pdf](https://github.com/vuongnq01102000/VoxWarp-Releases/releases/latest/download/VoxWarp_User_Manual_VI.pdf) (cũng được cài kèm plugin).
 
 ---
 
 <div align="center">
-<sub>VoxWarp 1.0.0 · AU (macOS) · VST3 (macOS, Windows) · 44.1–96 kHz · 24-bit WAV export</sub>
+<sub>VoxWarp · AU (macOS) · VST3 (macOS, Windows) · 44.1–96 kHz · 24-bit WAV export</sub>
 </div>
